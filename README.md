@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# One-page checkout
 
-## Getting Started
+A single-page checkout (Next.js, TypeScript, Tailwind). Two-column layout in the style of Shopify / Stripe: the form on the left, the order summary on the right. Prices are calculated on the server. Payments sit behind one interface: the default is a demo gateway, and you can attach Stripe or a redirect gateway (VNPay, MoMo, PayPal) when you need them.
 
-First, run the development server:
+Agent editing guide: [AGENTS.md](./AGENTS.md).
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Promo codes: `WELCOME10`, `SAVE20`, `FREESHIP`.
+Demo card: `4242 4242 4242 4242`, any future expiry, any 3-digit CVC. The card number never leaves the browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quick edits
 
-## Learn More
+| What | File |
+| --- | --- |
+| Shop name, currency, number locale | `src/config/store.ts` |
+| On-page copy | `src/config/copy.ts` |
+| Products and prices | `src/config/catalog.ts` |
+| Shipping, promo codes, tax | `src/config/shipping.ts`, `promos.ts`, `tax.ts` |
+| Payment methods | `src/config/payments.ts` |
+| Colors | `src/app/globals.css` |
 
-To learn more about Next.js, take a look at the following resources:
+## Wire up payments
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Sample environment variables: [.env.example](./.env.example) → copy to `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Stripe: fill in the keys, then change the `card` method in `src/config/payments.ts` to `provider: "stripe"`.
+- Redirect gateway: edit `src/lib/payments/redirect.ts` and set `PAYMENT_GATEWAY_URL`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Step-by-step details are in AGENTS.md.
